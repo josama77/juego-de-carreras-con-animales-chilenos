@@ -60,10 +60,11 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #tools button{width:46px;height:46px;border-radius:14px;background:rgba(255,253,246,.92);padding:10px}#tools svg,.pad svg{width:100%;height:100%;fill:currentColor;display:block}
 #hud~#touch .pad{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(255,253,246,.6);border:3px solid #fff;display:grid;place-items:center;font-weight:800;touch-action:none;width:78px;height:78px;padding:18px}
 #touch{position:fixed;inset:0;pointer-events:none}#touch .on{background:var(--sun)!important}
-#tL,#tR{bottom:calc(18px + var(--sb));width:100px!important;height:100px!important;padding:26px!important}#tL{left:calc(12px + var(--sl))}#tR{right:calc(12px + var(--sr))}
-#tD,#tD2{bottom:calc(128px + var(--sb));padding:0!important}#tD{left:calc(23px + var(--sl))}#tD2{right:calc(23px + var(--sr))}
-#tB,#tI{bottom:calc(18px + var(--sb));padding:0!important;width:64px!important;height:64px!important;font-size:15px}#tB{left:calc(120px + var(--sl))}#tI{right:calc(120px + var(--sr));background:rgba(255,194,26,.8)!important}
-.touch .h-pos{bottom:calc(214px + var(--sb));font-size:58px}.touch #mini{bottom:auto;top:calc(66px + var(--st));width:104px}
+#touch{--a:118px;--d:92px;--p:74px;--g:12px}
+#hud~#touch #tL,#hud~#touch #tR{bottom:calc(14px + var(--sb));width:var(--a);height:var(--a);padding:calc(var(--a)*.26)}#tL{left:calc(var(--g) + var(--sl))}#tR{right:calc(var(--g) + var(--sr))}
+#hud~#touch #tD,#hud~#touch #tD2{bottom:calc(22px + var(--a) + var(--sb));width:var(--d);height:var(--d);padding:0;font-size:17px}#tD{left:calc(var(--g) + (var(--a) - var(--d))/2 + var(--sl))}#tD2{right:calc(var(--g) + (var(--a) - var(--d))/2 + var(--sr))}
+#hud~#touch #tB,#hud~#touch #tI{bottom:calc(14px + var(--sb));width:var(--p);height:var(--p);padding:0;font-size:16px}#tB{left:calc(var(--g) + var(--a) + 5px + var(--sl))}#tI{right:calc(var(--g) + var(--a) + 5px + var(--sr));background:rgba(255,194,26,.8)!important}
+.touch .h-pos{bottom:calc(238px + var(--sb));font-size:58px}.touch #mini{bottom:auto;top:calc(66px + var(--st));width:104px}
 .ov{justify-content:center;align-items:center;background:rgba(20,33,61,.45);overflow:auto;z-index:6}
 .ov .sheet{width:min(560px,100%);max-height:100%;overflow:auto;padding:22px}.ov h2{font-size:34px;color:var(--red);margin-bottom:12px}
 table{width:100%;border-collapse:collapse;font-weight:700}td{padding:3px 6px;border-bottom:2px solid #ebe5d1}td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
@@ -84,8 +85,9 @@ tr.me.j2 td{background:#8fdcff}.pick button:disabled{opacity:.4;cursor:default}
 @media(max-width:760px) and (orientation:portrait){#res{justify-content:flex-end}#res h2{font-size:24px;margin-bottom:6px}#res .sheet{padding:14px 16px}#res td{padding:1px 5px}#res td img{width:28px;height:28px}}
 @media(max-height:520px){#res h2{font-size:20px;margin-bottom:4px}#res .sheet{padding:8px 16px;width:min(430px,60%)}#res td{padding:0 5px;font-size:14px;line-height:1.1}#res td img{width:23px;height:23px}#res .bar{margin-top:6px!important}.pick{grid-template-columns:repeat(8,minmax(0,1fr))}.tk{grid-template-columns:repeat(6,minmax(0,1fr))}.tk button{min-height:92px}#cinfo{padding:8px 14px;line-height:1.15}#cinfo p{display:none}.scr{padding-top:calc(10px + var(--st));padding-bottom:calc(10px + var(--sb))}#title h1{font-size:clamp(44px,21vh,100px)}#map{height:130px}.h-slot{width:66px;height:66px}.h-slot img{width:52px;height:52px}.pick button{aspect-ratio:1.2}}
 .touch .h-fl{top:calc(82px + var(--st))}
-@media(max-width:400px){#tL,#tR{width:92px!important;height:92px!important}#tB,#tI{width:58px!important;height:58px!important}#tB{left:calc(110px + var(--sl))}#tI{right:calc(110px + var(--sr))}}
-@media(max-height:520px){.touch .h-pos{left:calc(124px + var(--sl));bottom:calc(88px + var(--sb))}.touch #mini{right:calc(116px + var(--sr));top:calc(12px + var(--st));width:92px}.touch .h-fl{right:auto;left:calc(16px + var(--sl))}.touch .h-slot{top:calc(12px + var(--st))}}
+@media(max-width:430px){#touch{--a:106px;--d:88px;--p:62px;--g:7px}}
+@media(max-height:350px){#touch{--a:100px;--d:78px;--p:64px}}
+@media(max-height:520px){.touch .h-pos{left:calc(142px + var(--sl));bottom:calc(94px + var(--sb))}.touch #mini{right:calc(128px + var(--sr));top:calc(12px + var(--st));width:92px}.touch .h-fl{right:auto;left:calc(16px + var(--sl))}.touch .h-slot{top:calc(12px + var(--st))}}
 @media(prefers-reduced-motion:reduce){.h-msg.pop{animation:none}}
 </style></head><body>
 <div id="load"><div><div class="big">Chile a Fondo</div><p id="lmsg">Calentando motores</p></div></div>
