@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Chile a Fondo</title>
-<meta name="claude:search" content="Juego de carreras de karts en 3D con animales chilenos: pudú, huemul, cóndor, puma, zorro culpeo, pingüino de Humboldt, flamenco y monito del monte. Se corre en seis paisajes de Chile, con derrapes, turbos y objetos como empanadas y volantines. Kart racer arcade para teclado, control y celular.">
+<meta name="claude:search" content="Juego de carreras de karts en 3D con animales chilenos: pudú, huemul, cóndor, puma, zorro culpeo, pingüino de Humboldt, flamenco y monito del monte. Se corre en seis paisajes de Chile, con derrapes, turbos y objetos como empanadas y volantines. Se juega de a uno o de a dos en pantalla dividida. Kart racer arcade para teclado, control y celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Baloo+2:wght@500;700;800&display=swap">
 <style>
@@ -46,23 +46,24 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #card h2{font-size:clamp(26px,5vw,44px);color:var(--red)}#card p{margin:8px 0 14px;font-size:17px}
 #map{height:190px;width:64px}
 #hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 0 var(--ink),0 0 6px rgba(10,20,50,.7)}
-#hud>*{position:absolute}
-#pos{left:calc(20px + var(--sl));bottom:calc(14px + var(--sb));font-size:clamp(60px,11vw,104px)}#pos small{font:800 .5em "Baloo 2",sans-serif;vertical-align:.55em}
-#lap{left:calc(20px + var(--sl));top:calc(14px + var(--st));font-weight:800;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}#lap b{font-size:30px}
+#hud>*,.hv>*{position:absolute}.hv{inset:0}.hv+.hv{display:none}
+.h-pos{left:calc(20px + var(--sl));bottom:calc(14px + var(--sb));font-size:clamp(60px,11vw,104px)}.h-pos small{font:800 .5em "Baloo 2",sans-serif;vertical-align:.55em}
+.h-lap{left:calc(20px + var(--sl));top:calc(14px + var(--st));font-weight:800;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}.h-lap b{font-size:30px}
 #mini{right:calc(14px + var(--sr));bottom:calc(14px + var(--sb));width:clamp(110px,17vw,170px);aspect-ratio:1}
-#slot{top:calc(12px + var(--st));left:50%;transform:translateX(-50%);width:88px;height:88px;border-radius:22px;background:rgba(255,253,246,.88);border:5px solid var(--sun);display:grid;place-items:center}
-#slot img{width:74px;height:74px}#slot span{position:absolute;top:100%;margin-top:4px;white-space:nowrap;font-weight:800;font-size:15px}
-#fl{right:calc(130px + var(--sr));top:calc(14px + var(--st));font-weight:800;font-size:26px;display:flex;align-items:center;gap:4px}#fl img{width:40px;height:40px}
-#msg{left:0;right:0;top:30%;text-align:center;font-size:clamp(44px,10vw,100px);text-shadow:0 .05em 0 var(--red),0 .1em 0 var(--blue)}
-#msg.sm{font-size:clamp(26px,5vw,52px)}
-#msg.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(1.9);opacity:0}}
+.h-slot{top:calc(12px + var(--st));left:50%;transform:translateX(-50%);width:88px;height:88px;border-radius:22px;background:rgba(255,253,246,.88);border:5px solid var(--sun);display:grid;place-items:center}
+.h-slot img{width:74px;height:74px}.h-slot span{position:absolute;top:100%;margin-top:4px;white-space:nowrap;font-weight:800;font-size:15px}
+.h-fl{right:calc(130px + var(--sr));top:calc(14px + var(--st));font-weight:800;font-size:26px;display:flex;align-items:center;gap:4px}.h-fl img{width:40px;height:40px}
+.h-msg{left:0;right:0;top:30%;text-align:center;font-size:clamp(44px,10vw,100px);text-shadow:0 .05em 0 var(--red),0 .1em 0 var(--blue)}
+.h-msg.sm{font-size:clamp(26px,5vw,52px)}
+.h-msg.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(1.9);opacity:0}}
 #tools{position:fixed;right:calc(12px + var(--sr));top:calc(12px + var(--st));display:flex;gap:8px;z-index:5}
 #tools button{width:46px;height:46px;border-radius:14px;background:rgba(255,253,246,.92);padding:10px}#tools svg,.pad svg{width:100%;height:100%;fill:currentColor;display:block}
 #hud~#touch .pad{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(255,253,246,.6);border:3px solid #fff;display:grid;place-items:center;font-weight:800;touch-action:none;width:78px;height:78px;padding:18px}
 #touch{position:fixed;inset:0;pointer-events:none}#touch .on{background:var(--sun)!important}
-#tL{left:calc(14px + var(--sl));bottom:calc(20px + var(--sb))}#tR{left:calc(104px + var(--sl));bottom:calc(20px + var(--sb))}
-#tD{right:calc(14px + var(--sr));bottom:calc(20px + var(--sb));width:92px!important;height:92px!important;padding:0!important}#tI{right:calc(24px + var(--sr));bottom:calc(126px + var(--sb));padding:0!important}#tB{right:calc(120px + var(--sr));bottom:calc(20px + var(--sb));width:62px!important;height:62px!important;padding:0!important;font-size:14px}
-.touch #pos{bottom:calc(112px + var(--sb));font-size:58px}.touch #mini{bottom:auto;top:calc(66px + var(--st));width:104px}
+#tL,#tR{bottom:calc(18px + var(--sb));width:100px!important;height:100px!important;padding:26px!important}#tL{left:calc(12px + var(--sl))}#tR{right:calc(12px + var(--sr))}
+#tD,#tD2{bottom:calc(128px + var(--sb));padding:0!important}#tD{left:calc(23px + var(--sl))}#tD2{right:calc(23px + var(--sr))}
+#tB,#tI{bottom:calc(18px + var(--sb));padding:0!important;width:64px!important;height:64px!important;font-size:15px}#tB{left:calc(120px + var(--sl))}#tI{right:calc(120px + var(--sr));background:rgba(255,194,26,.8)!important}
+.touch .h-pos{bottom:calc(214px + var(--sb));font-size:58px}.touch #mini{bottom:auto;top:calc(66px + var(--st));width:104px}
 .ov{justify-content:center;align-items:center;background:rgba(20,33,61,.45);overflow:auto;z-index:6}
 .ov .sheet{width:min(560px,100%);max-height:100%;overflow:auto;padding:22px}.ov h2{font-size:34px;color:var(--red);margin-bottom:12px}
 table{width:100%;border-collapse:collapse;font-weight:700}td{padding:3px 6px;border-bottom:2px solid #ebe5d1}td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
@@ -71,23 +72,34 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}dt{f
 .its{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-bottom:16px}.its div{display:flex;gap:8px;align-items:center;line-height:1.15;font-size:15px}.its img{width:46px;height:46px;flex:none}.its b{display:block}
 #load{position:fixed;inset:0;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;z-index:9;padding:20px}
 #load .big{font-size:clamp(40px,10vw,90px)}
-@media(max-width:760px){.pick{grid-template-columns:repeat(4,minmax(0,1fr))}.pick button{aspect-ratio:1.35}.tk{grid-template-columns:repeat(3,minmax(0,1fr))}.tk button{min-height:104px;font-size:14px;padding:8px}.tk svg{width:38px;height:38px}#cinfo{padding:10px 14px;margin:10px 0 auto}#slot{width:66px;height:66px;top:calc(66px + var(--st))}#slot img{width:52px;height:52px}#fl{right:auto;left:calc(16px + var(--sl));top:calc(70px + var(--st))}#cinfo b.big{font-size:24px}#card{grid-template-columns:1fr}#map{display:none}#char h2,#track h2{padding-right:110px}}
+/* dos jugadores */
+.two .hv+.hv{display:block}.two .hv{bottom:50%;border:0 solid #14213d;border-bottom-width:3px}.two .hv+.hv{inset:50% 0 0;border-width:3px 0 0}
+.side .hv{inset:0 50% 0 0;border-width:0 3px 0 0}.side .hv+.hv{inset:0 0 0 50%;border-width:0 0 0 3px}
+.two .h-pos{font-size:clamp(48px,7vw,84px)}.two .h-msg{font-size:clamp(34px,6vw,72px)}.two .h-msg.sm{font-size:clamp(22px,3.2vw,38px)}
+.two .h-fl{right:auto;left:calc(16px + var(--sl));top:calc(72px + var(--st))}.two .h-slot{width:72px;height:72px;border-color:#ffc21a}.two .hv+.hv .h-slot{border-color:#5fd0ff}.two .h-slot img{width:58px;height:58px}
+.side .hv+.hv .h-pos{left:auto;right:calc(20px + var(--sr))}
+.side #mini{right:50%;transform:translateX(50%);width:clamp(100px,13vw,150px)}
+tr.me.j2 td{background:#8fdcff}.pick button:disabled{opacity:.4;cursor:default}
+@media(max-width:760px){.pick{grid-template-columns:repeat(4,minmax(0,1fr))}.pick button{aspect-ratio:1.35}.tk{grid-template-columns:repeat(3,minmax(0,1fr))}.tk button{min-height:104px;font-size:14px;padding:8px}.tk svg{width:38px;height:38px}#cinfo{padding:10px 14px;margin:10px 0 auto}.h-slot{width:66px;height:66px;top:calc(66px + var(--st))}.h-slot img{width:52px;height:52px}.h-fl{right:auto;left:calc(16px + var(--sl));top:calc(70px + var(--st))}#cinfo b.big{font-size:24px}#card{grid-template-columns:1fr}#map{display:none}#char h2,#track h2{padding-right:110px}}
 @media(max-width:760px) and (orientation:portrait){#res{justify-content:flex-end}#res h2{font-size:24px;margin-bottom:6px}#res .sheet{padding:14px 16px}#res td{padding:1px 5px}#res td img{width:28px;height:28px}}
-@media(max-height:520px){#res h2{font-size:20px;margin-bottom:4px}#res .sheet{padding:8px 16px;width:min(430px,60%)}#res td{padding:0 5px;font-size:14px;line-height:1.1}#res td img{width:23px;height:23px}#res .bar{margin-top:6px!important}.pick{grid-template-columns:repeat(8,minmax(0,1fr))}.tk{grid-template-columns:repeat(6,minmax(0,1fr))}.tk button{min-height:92px}#cinfo{padding:8px 14px;line-height:1.15}#cinfo p{display:none}.scr{padding-top:calc(10px + var(--st));padding-bottom:calc(10px + var(--sb))}#title h1{font-size:clamp(44px,21vh,100px)}#map{height:130px}#slot{width:66px;height:66px}#slot img{width:52px;height:52px}.pick button{aspect-ratio:1.2}}
-@media(prefers-reduced-motion:reduce){#msg.pop{animation:none}}
+@media(max-height:520px){#res h2{font-size:20px;margin-bottom:4px}#res .sheet{padding:8px 16px;width:min(430px,60%)}#res td{padding:0 5px;font-size:14px;line-height:1.1}#res td img{width:23px;height:23px}#res .bar{margin-top:6px!important}.pick{grid-template-columns:repeat(8,minmax(0,1fr))}.tk{grid-template-columns:repeat(6,minmax(0,1fr))}.tk button{min-height:92px}#cinfo{padding:8px 14px;line-height:1.15}#cinfo p{display:none}.scr{padding-top:calc(10px + var(--st));padding-bottom:calc(10px + var(--sb))}#title h1{font-size:clamp(44px,21vh,100px)}#map{height:130px}.h-slot{width:66px;height:66px}.h-slot img{width:52px;height:52px}.pick button{aspect-ratio:1.2}}
+.touch .h-fl{top:calc(82px + var(--st))}
+@media(max-width:400px){#tL,#tR{width:92px!important;height:92px!important}#tB,#tI{width:58px!important;height:58px!important}#tB{left:calc(110px + var(--sl))}#tI{right:calc(110px + var(--sr))}}
+@media(max-height:520px){.touch .h-pos{left:calc(124px + var(--sl));bottom:calc(88px + var(--sb))}.touch #mini{right:calc(116px + var(--sr));top:calc(12px + var(--st));width:92px}.touch .h-fl{right:auto;left:calc(16px + var(--sl))}.touch .h-slot{top:calc(12px + var(--st))}}
+@media(prefers-reduced-motion:reduce){.h-msg.pop{animation:none}}
 </style></head><body>
 <div id="load"><div><div class="big">Chile a Fondo</div><p id="lmsg">Calentando motores</p></div></div>
 <canvas id="c"></canvas>
 <section class="scr" id="title" hidden><h1>Chile<br>a Fondo</h1><p>Ocho animales chilenos, seis paisajes y una carrera desde el desierto de Atacama hasta la Patagonia y Rapa Nui.</p>
 <div class="row"><button class="go" id="bTour">Travesía por Chile</button><button class="alt" id="bFree">Carrera libre</button><button class="alt" id="bHelp">Cómo se juega</button></div>
-<div class="row"><div class="seg" id="diff" role="group" aria-label="Dificultad"></div></div></section>
-<section class="scr" id="char" hidden><h2>Elige tu corredor</h2><div class="sheet" id="cinfo"></div><div><div class="pick" id="pick"></div><div class="bar" style="margin-top:14px"><button class="alt" data-back>Volver</button><button class="go" id="bChar">¡Me la juego!</button></div></div></section>
+<div class="row"><div class="seg" id="np" role="group" aria-label="Cantidad de jugadores"><button>1 jugador</button><button>2 jugadores</button></div><div class="seg" id="diff" role="group" aria-label="Dificultad"></div></div></section>
+<section class="scr" id="char" hidden><h2 id="cT">Elige tu corredor</h2><div class="sheet" id="cinfo"></div><div><div class="pick" id="pick"></div><div class="bar" style="margin-top:14px"><button class="alt" data-back>Volver</button><button class="go" id="bChar">¡Me la juego!</button></div></div></section>
 <section class="scr" id="track" hidden><h2>Elige el paisaje</h2><div><div class="tk" id="tk"></div><div class="bar" style="margin-top:14px"><button class="alt" data-back>Volver</button><button class="go" id="bTrack">A correr</button></div></div></section>
 <section class="scr" id="intro" hidden><div class="sheet" id="card"><svg id="map" viewBox="0 0 64 190" role="img" aria-label="Ubicación en Chile"></svg><div><b id="iR"></b><h2 id="iN"></h2><p id="iF"></p><button class="go" id="bGo">Partir</button></div></div></section>
-<div id="hud" hidden><div id="lap"></div><div id="slot"></div><div id="fl"></div><div id="pos" class="big"></div><canvas id="mini" width="340" height="340"></canvas><div id="msg" class="big" aria-live="assertive"></div></div>
-<div id="touch" hidden><button class="pad" id="tL" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M16 3v18L4 12z"/></svg></button><button class="pad" id="tR" aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="M8 3v18l12-9z"/></svg></button><button class="pad" id="tB">Freno</button><button class="pad" id="tI">Usar</button><button class="pad" id="tD">Derrape</button></div>
+<div id="hud" hidden><div class="hv"><div class="h-lap"></div><div class="h-slot"></div><div class="h-fl"></div><div class="h-pos big"></div><div class="h-msg big" aria-live="assertive"></div></div><div class="hv"><div class="h-lap"></div><div class="h-slot"></div><div class="h-fl"></div><div class="h-pos big"></div><div class="h-msg big" aria-live="assertive"></div></div><canvas id="mini" width="340" height="340"></canvas></div>
+<div id="touch" hidden><button class="pad" id="tL" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M16 3v18L4 12z"/></svg></button><button class="pad" id="tR" aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="M8 3v18l12-9z"/></svg></button><button class="pad" id="tB">Freno</button><button class="pad" id="tI">Usar</button><button class="pad" id="tD">Derrape</button><button class="pad" id="tD2">Derrape</button></div>
 <div id="tools"><button id="bSnd" aria-label="Sonido"></button><button id="bPause" aria-label="Pausa" hidden><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button><button id="bFull" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button></div>
-<section class="scr ov" id="help" hidden><div class="sheet"><h2>Cómo se juega</h2><dl><dt>Flechas o WASD</dt><dd>acelerar, frenar y doblar</dd><dt>Espacio</dt><dd>mantén mientras doblas para derrapar; suelta con chispas y sales con turbo</dd><dt>E o Shift</dt><dd>usar el objeto</dd><dt>P o Esc</dt><dd>pausa</dd><dt>Partida</dt><dd>acelera justo cuando aparece el 1 para salir disparado</dd></dl><p style="margin:0 0 12px">Junta copihues para ir más rápido y rompe los lapislázulis para sacar un objeto. En el celular se acelera solo. También sirve un control.</p><div class="its" id="its"></div><button class="go" id="bHelpX">Entendido</button></div></section>
+<section class="scr ov" id="help" hidden><div class="sheet"><h2>Cómo se juega</h2><dl><dt>Flechas o WASD</dt><dd>acelerar, frenar y doblar</dd><dt>Espacio</dt><dd>mantén mientras doblas para derrapar; suelta con chispas y sales con turbo</dd><dt>E o Shift</dt><dd>usar el objeto</dd><dt>P o Esc</dt><dd>pausa</dd><dt>Partida</dt><dd>acelera justo cuando aparece el 1 para salir disparado</dd></dl><p style="margin:0 0 12px"><b>Dos jugadores, un teclado.</b> Jugador 1: WASD, Espacio para derrapar y E para usar. Jugador 2: flechas, Enter para derrapar y Shift derecho para usar. Con un control, lo usa el jugador 2; con dos, uno cada uno.</p><p style="margin:0 0 12px">Junta copihues para ir más rápido y rompe los lapislázulis para sacar un objeto. En el celular se acelera solo: dobla con un pulgar a cada lado y aprieta Derrape con el que tengas libre. También sirve un control.</p><div class="its" id="its"></div><button class="go" id="bHelpX">Entendido</button></div></section>
 <section class="scr ov" id="pause" hidden><div class="sheet" style="text-align:center"><h2>Pausa</h2><div class="row" style="justify-content:center"><button class="go" id="bRes">Seguir</button><button class="alt" id="bRe">Reiniciar</button><button class="alt" id="bQuit">Salir</button></div></div></section>
 <section class="scr ov" id="res" hidden style="background:none;align-items:flex-end"><div class="sheet"><h2 id="rT"></h2><table><tbody id="rB"></tbody></table><div class="bar" style="margin-top:14px"><button class="alt" id="bAgain">Repetir</button><button class="go" id="bNext">Siguiente</button></div></div></section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
