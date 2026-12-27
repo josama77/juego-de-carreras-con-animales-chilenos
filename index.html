@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Chile a Fondo</title>
+<meta name="claude:search" content="Juego de carreras de karts en 3D con animales chilenos: pudú, huemul, cóndor, puma, zorro culpeo, pingüino de Humboldt, flamenco y monito del monte. Se corre en seis paisajes de Chile, con derrapes, turbos y objetos como empanadas y volantines. Kart racer arcade para teclado, control y celular.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14213d;--red:#d52b1e;--blue:#1746a2;--sun:#ffc21a;--paper:#fffdf6;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#7cc4f2;color:var(--ink);font:500 16px/1.35 "Baloo 2",system-ui,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,.big{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
+[hidden]{display:none!important}
+.scr{position:fixed;inset:0;padding:calc(20px + var(--st)) calc(20px + var(--sr)) calc(20px + var(--sb)) calc(20px + var(--sl));display:flex;flex-direction:column;pointer-events:none}
+.scr>*{pointer-events:auto}
+.go{background:var(--red);color:#fff;font-weight:800;font-size:20px;padding:10px 28px;border-radius:14px;box-shadow:0 5px 0 #8d160d}
+.go:active,.alt:active{transform:translateY(4px);box-shadow:none}
+.alt{background:var(--paper);font-weight:800;font-size:18px;padding:8px 22px;border-radius:14px;box-shadow:0 5px 0 #b9b39c}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#title{justify-content:flex-end;gap:18px}
+#title h1{font-size:clamp(52px,13vw,148px);color:#fff;line-height:.86;text-shadow:0 .05em 0 var(--red),0 .1em 0 var(--blue),0 .16em .18em rgba(10,20,50,.45)}
+#title p{margin:0;font-size:clamp(17px,2.3vw,22px);font-weight:700;color:#fff;max-width:34em;text-shadow:0 1px 8px rgba(10,20,50,.85),0 0 2px rgba(10,20,50,.9)}
+.seg{display:inline-flex;background:var(--paper);border-radius:14px;padding:4px}
+.seg button{background:none;padding:4px 16px;border-radius:10px;font-weight:700}.seg [aria-pressed=true]{background:var(--sun)}
+.sheet{background:var(--paper);border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(15,25,60,.28)}
+#char{justify-content:space-between}
+#char h2,#track h2{font-size:clamp(26px,4.6vw,46px);color:#fff;text-shadow:0 3px 0 var(--blue),0 4px 14px rgba(10,20,50,.5)}
+#cinfo{width:min(330px,100%);margin-right:auto}
+#cinfo b.big{font-size:32px;display:block}#cinfo p{margin:6px 0 10px;line-height:1.3}
+.st{display:grid;grid-template-columns:96px 1fr;align-items:center;font-weight:700;font-size:15px}
+.st i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--blue) calc(var(--v)*20%),#dfdac8 0)}
+.pick{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.pick button{padding:0;border-radius:16px;background:var(--c);aspect-ratio:1;overflow:hidden;border:4px solid var(--paper)}
+.pick img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.pick [aria-pressed=true]{border-color:var(--red);transform:translateY(-6px)}
+.bar{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#track{justify-content:space-between}
+.tk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.tk button{text-align:left;border-radius:16px;padding:10px 12px;background:linear-gradient(var(--a),var(--b) 60%,var(--d));color:#fff;border:4px solid var(--paper);min-height:138px;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;line-height:1.1;text-shadow:0 1px 5px rgba(0,0,0,.65)}
+.tk svg{width:62px;height:62px;fill:none;stroke:#fff;stroke-width:26;stroke-linejoin:round}
+.tk small{display:block;font-weight:700;font-size:13px}.tk [aria-pressed=true]{border-color:var(--red);transform:translateY(-6px)}
+#intro{justify-content:flex-end}
+#card{display:grid;grid-template-columns:auto 1fr;gap:20px;max-width:760px;align-items:center}
+#card h2{font-size:clamp(26px,5vw,44px);color:var(--red)}#card p{margin:8px 0 14px;font-size:17px}
+#map{height:190px;width:64px}
+#hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 0 var(--ink),0 0 6px rgba(10,20,50,.7)}
+#hud>*{position:absolute}
+#pos{left:calc(20px + var(--sl));bottom:calc(14px + var(--sb));font-size:clamp(60px,11vw,104px)}#pos small{font:800 .5em "Baloo 2",sans-serif;vertical-align:.55em}
+#lap{left:calc(20px + var(--sl));top:calc(14px + var(--st));font-weight:800;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}#lap b{font-size:30px}
+#mini{right:calc(14px + var(--sr));bottom:calc(14px + var(--sb));width:clamp(110px,17vw,170px);aspect-ratio:1}
+#slot{top:calc(12px + var(--st));left:50%;transform:translateX(-50%);width:88px;height:88px;border-radius:22px;background:rgba(255,253,246,.88);border:5px solid var(--sun);display:grid;place-items:center}
+#slot img{width:74px;height:74px}#slot span{position:absolute;top:100%;margin-top:4px;white-space:nowrap;font-weight:800;font-size:15px}
+#fl{right:calc(130px + var(--sr));top:calc(14px + var(--st));font-weight:800;font-size:26px;display:flex;align-items:center;gap:4px}#fl img{width:40px;height:40px}
+#msg{left:0;right:0;top:30%;text-align:center;font-size:clamp(44px,10vw,100px);text-shadow:0 .05em 0 var(--red),0 .1em 0 var(--blue)}
+#msg.sm{font-size:clamp(26px,5vw,52px)}
+#msg.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(1.9);opacity:0}}
+#tools{position:fixed;right:calc(12px + var(--sr));top:calc(12px + var(--st));display:flex;gap:8px;z-index:5}
+#tools button{width:46px;height:46px;border-radius:14px;background:rgba(255,253,246,.92);padding:10px}#tools svg,.pad svg{width:100%;height:100%;fill:currentColor;display:block}
+#hud~#touch .pad{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(255,253,246,.6);border:3px solid #fff;display:grid;place-items:center;font-weight:800;touch-action:none;width:78px;height:78px;padding:18px}
+#touch{position:fixed;inset:0;pointer-events:none}#touch .on{background:var(--sun)!important}
+#tL{left:calc(14px + var(--sl));bottom:calc(20px + var(--sb))}#tR{left:calc(104px + var(--sl));bottom:calc(20px + var(--sb))}
+#tD{right:calc(14px + var(--sr));bottom:calc(20px + var(--sb));width:92px!important;height:92px!important;padding:0!important}#tI{right:calc(24px + var(--sr));bottom:calc(126px + var(--sb));padding:0!important}#tB{right:calc(120px + var(--sr));bottom:calc(20px + var(--sb));width:62px!important;height:62px!important;padding:0!important;font-size:14px}
+.touch #pos{bottom:calc(112px + var(--sb));font-size:58px}.touch #mini{bottom:auto;top:calc(66px + var(--st));width:104px}
+.ov{justify-content:center;align-items:center;background:rgba(20,33,61,.45);overflow:auto;z-index:6}
+.ov .sheet{width:min(560px,100%);max-height:100%;overflow:auto;padding:22px}.ov h2{font-size:34px;color:var(--red);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-weight:700}td{padding:3px 6px;border-bottom:2px solid #ebe5d1}td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+td img{width:36px;height:36px;display:block;border-radius:9px}tr.me td{background:var(--sun)}td:first-child{width:28px}td:nth-child(2){width:48px}td.n{text-align:left!important}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}dt{font-weight:800}dd{margin:0}
+.its{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-bottom:16px}.its div{display:flex;gap:8px;align-items:center;line-height:1.15;font-size:15px}.its img{width:46px;height:46px;flex:none}.its b{display:block}
+#load{position:fixed;inset:0;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;z-index:9;padding:20px}
+#load .big{font-size:clamp(40px,10vw,90px)}
+@media(max-width:760px){.pick{grid-template-columns:repeat(4,minmax(0,1fr))}.pick button{aspect-ratio:1.35}.tk{grid-template-columns:repeat(3,minmax(0,1fr))}.tk button{min-height:104px;font-size:14px;padding:8px}.tk svg{width:38px;height:38px}#cinfo{padding:10px 14px;margin:10px 0 auto}#slot{width:66px;height:66px;top:calc(66px + var(--st))}#slot img{width:52px;height:52px}#fl{right:auto;left:calc(16px + var(--sl));top:calc(70px + var(--st))}#cinfo b.big{font-size:24px}#card{grid-template-columns:1fr}#map{display:none}#char h2,#track h2{padding-right:110px}}
+@media(max-width:760px) and (orientation:portrait){#res{justify-content:flex-end}#res h2{font-size:24px;margin-bottom:6px}#res .sheet{padding:14px 16px}#res td{padding:1px 5px}#res td img{width:28px;height:28px}}
+@media(max-height:520px){#res h2{font-size:20px;margin-bottom:4px}#res .sheet{padding:8px 16px;width:min(430px,60%)}#res td{padding:0 5px;font-size:14px;line-height:1.1}#res td img{width:23px;height:23px}#res .bar{margin-top:6px!important}.pick{grid-template-columns:repeat(8,minmax(0,1fr))}.tk{grid-template-columns:repeat(6,minmax(0,1fr))}.tk button{min-height:92px}#cinfo{padding:8px 14px;line-height:1.15}#cinfo p{display:none}.scr{padding-top:calc(10px + var(--st));padding-bottom:calc(10px + var(--sb))}#title h1{font-size:clamp(44px,21vh,100px)}#map{height:130px}#slot{width:66px;height:66px}#slot img{width:52px;height:52px}.pick button{aspect-ratio:1.2}}
+@media(prefers-reduced-motion:reduce){#msg.pop{animation:none}}
+</style></head><body>
+<div id="load"><div><div class="big">Chile a Fondo</div><p id="lmsg">Calentando motores</p></div></div>
+<canvas id="c"></canvas>
+<section class="scr" id="title" hidden><h1>Chile<br>a Fondo</h1><p>Ocho animales chilenos, seis paisajes y una carrera desde el desierto de Atacama hasta la Patagonia y Rapa Nui.</p>
+<div class="row"><button class="go" id="bTour">Travesía por Chile</button><button class="alt" id="bFree">Carrera libre</button><button class="alt" id="bHelp">Cómo se juega</button></div>
+<div class="row"><div class="seg" id="diff" role="group" aria-label="Dificultad"></div></div></section>
+<section class="scr" id="char" hidden><h2>Elige tu corredor</h2><div class="sheet" id="cinfo"></div><div><div class="pick" id="pick"></div><div class="bar" style="margin-top:14px"><button class="alt" data-back>Volver</button><button class="go" id="bChar">¡Me la juego!</button></div></div></section>
+<section class="scr" id="track" hidden><h2>Elige el paisaje</h2><div><div class="tk" id="tk"></div><div class="bar" style="margin-top:14px"><button class="alt" data-back>Volver</button><button class="go" id="bTrack">A correr</button></div></div></section>
+<section class="scr" id="intro" hidden><div class="sheet" id="card"><svg id="map" viewBox="0 0 64 190" role="img" aria-label="Ubicación en Chile"></svg><div><b id="iR"></b><h2 id="iN"></h2><p id="iF"></p><button class="go" id="bGo">Partir</button></div></div></section>
+<div id="hud" hidden><div id="lap"></div><div id="slot"></div><div id="fl"></div><div id="pos" class="big"></div><canvas id="mini" width="340" height="340"></canvas><div id="msg" class="big" aria-live="assertive"></div></div>
+<div id="touch" hidden><button class="pad" id="tL" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M16 3v18L4 12z"/></svg></button><button class="pad" id="tR" aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="M8 3v18l12-9z"/></svg></button><button class="pad" id="tB">Freno</button><button class="pad" id="tI">Usar</button><button class="pad" id="tD">Derrape</button></div>
+<div id="tools"><button id="bSnd" aria-label="Sonido"></button><button id="bPause" aria-label="Pausa" hidden><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button><button id="bFull" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button></div>
+<section class="scr ov" id="help" hidden><div class="sheet"><h2>Cómo se juega</h2><dl><dt>Flechas o WASD</dt><dd>acelerar, frenar y doblar</dd><dt>Espacio</dt><dd>mantén mientras doblas para derrapar; suelta con chispas y sales con turbo</dd><dt>E o Shift</dt><dd>usar el objeto</dd><dt>P o Esc</dt><dd>pausa</dd><dt>Partida</dt><dd>acelera justo cuando aparece el 1 para salir disparado</dd></dl><p style="margin:0 0 12px">Junta copihues para ir más rápido y rompe los lapislázulis para sacar un objeto. En el celular se acelera solo. También sirve un control.</p><div class="its" id="its"></div><button class="go" id="bHelpX">Entendido</button></div></section>
+<section class="scr ov" id="pause" hidden><div class="sheet" style="text-align:center"><h2>Pausa</h2><div class="row" style="justify-content:center"><button class="go" id="bRes">Seguir</button><button class="alt" id="bRe">Reiniciar</button><button class="alt" id="bQuit">Salir</button></div></div></section>
+<section class="scr ov" id="res" hidden style="background:none;align-items:flex-end"><div class="sheet"><h2 id="rT"></h2><table><tbody id="rB"></tbody></table><div class="bar" style="margin-top:14px"><button class="alt" id="bAgain">Repetir</button><button class="go" id="bNext">Siguiente</button></div></div></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+<script>if(!window.THREE)document.getElementById('lmsg').textContent='No se pudo cargar el motor 3D. Revisa tu conexión y recarga la página.'</script>
+<script src="js/build.js"></script><script src="js/audio.js"></script><script src="js/animals.js"></script><script src="js/tracks.js"></script><script src="js/game.js"></script>
+</body></html>
