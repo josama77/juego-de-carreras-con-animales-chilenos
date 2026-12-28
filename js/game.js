@@ -218,7 +218,8 @@ function wire(){
   document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{Snd.fx('click');if(G.state==='track'){go('char');choose(G.two?1:0)}else if(G.pk)choose(0);else title()});
   $('bTrack').onclick=intro;$('bGo').onclick=()=>{$('bGo').blur();race()};
   $('bRes').onclick=()=>pause(false);$('bRe').onclick=race;$('bQuit').onclick=title;$('bPause').onclick=()=>pause(true);$('bAgain').onclick=race;
-  $('bNext').onclick=()=>{if(G.state==='podium')return title();if(G.mode==='free'){clearRace();go('track');Snd.play(TRACKS[1].song);return setTrack(G.ti)}if(G.leg<5){G.leg++;busy('Viajando a '+TRACKS[G.leg].region,()=>{loadTrack(G.leg);intro()})}else podium()};
+  // una doble activación no debe saltarse la etapa ni el podio
+  let tn=0;$('bNext').onclick=e=>{if($('res').hidden||!$('load').hidden||e.timeStamp-tn<700)return;tn=e.timeStamp;if(G.state==='podium')return title();if(G.mode==='free'){clearRace();go('track');Snd.play(TRACKS[1].song);return setTrack(G.ti)}if(G.leg<5){G.leg++;busy('Viajando a '+TRACKS[G.leg].region,()=>{loadTrack(G.leg);intro()})}else podium()};
   const si=on=>$('bSnd').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/>'+(on?'<path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>')+'</svg>';si(true);$('bSnd').onclick=()=>{Snd.init();si(Snd.toggle());$('bSnd').blur()};
   $('bFull').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen?.():d.documentElement.requestFullscreen?.())?.catch?.(()=>{})};
   document.addEventListener('visibilitychange',()=>{if(document.hidden){pause(true);Snd.ctx?.suspend?.()}else Snd.ctx?.resume?.().catch(()=>{})})}
